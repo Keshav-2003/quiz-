@@ -1,0 +1,173 @@
+/* ---------- BASE / RESET ---------- */
+* { box-sizing: border-box; }
+html,body { height:100%; margin:0; font-family: Inter, Arial, sans-serif; background:	#A9A9A9; color:#111; }
+
+/* utility */
+.center { max-width:760px; margin:36px auto; text-align:center; }
+.hidden { display:none !important; }
+.muted { color: #6b7280; font-size:0.95rem; }
+
+/* ---------- CARD (student form / result / answer key) ---------- */
+.card {
+  background: #fff;
+  width: 90%;
+  max-width:760px;
+  margin: 28px auto;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(16,24,40,0.08);
+  text-align:center;
+}
+.logo { width:90px; display:block; margin: 6px auto 14px; }
+.logo.small { width:70px; margin-top:6px; }
+
+/* headline */
+.college-name { margin:6px 0 0; font-size:20px; letter-spacing:0.2px; }
+.sub { margin:6px 0 14px; color:#374151; }
+
+/* inputs & buttons */
+.form-row { margin:10px 0; }
+input[type="text"] { width:92%; padding:12px 10px; border-radius:8px; border:1px solid #d1d5db; font-size:16px; }
+.btn { padding:10px 16px; border-radius:8px; border:0; cursor:pointer; background:#e5e7eb; color:#111; font-weight:600; }
+.btn.primary { background:#16a34a; color:#fff; }
+.btn.primary:hover { background:#15803d; }
+.btn:hover { filter:brightness(0.98); }
+
+/* ---------- QUIZ SCREEN (full background) ---------- */
+.quiz-screen {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: url('quiz.png') no-repeat center center fixed;
+  background-size: cover;
+  padding: 40px 18px;
+}
+
+/* overlay and box to make text readable on top of bg */
+.quiz-overlay { width:100%; max-width:980px; display:flex; justify-content:center; align-items:center; }
+.quiz-box {
+  width:100%;
+  max-width:820px;
+  background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55));
+  padding:22px;
+  border-radius:14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  color:white;
+  border: 4px solid rgba(0,255,230,0.18);
+  position:relative;
+}
+
+/* top row */
+.quiz-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.quiz-title { font-size:0.95rem; font-weight:700; color:#e6f9ff; letter-spacing:0.2px; }
+.quiz-counter { font-size:0.95rem; color:#d1f6f4; }
+
+/* question */
+.question-text { font-size:1.25rem; margin:14px 0 8px; text-align:center; }
+
+/* options */
+.options { display:flex; flex-direction:column; gap:12px; align-items:center; }
+.option-btn {
+  width:90%;
+  max-width:640px;
+  text-align:left;
+  background: rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.12);
+  color:#fff;
+  padding:12px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:1rem;
+  transition: transform .12s ease, background .12s ease;
+}
+.option-btn:hover { transform: translateY(-3px); background: rgba(255,255,255,0.12); }
+.option-btn.selected { background: rgba(0,255,200,0.15); outline: 2px solid rgba(0,255,200,0.25); }
+
+/* actions */
+.quiz-actions { display:flex; justify-content:center; margin-top:18px; }
+#next-btn[disabled] { opacity: .6; cursor: not-allowed; }
+
+/* ---------- CERTIFICATE DECORATION ---------- */
+.certificate-wrap {
+  padding: 18px;
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.95), rgba(250,250,250,0.98));
+  position: relative;
+  overflow: visible;
+  box-shadow: 0 12px 30px rgba(16,24,40,0.12);
+  margin-bottom: 14px;
+  border: 8px solid #d4af37; /* gold outer border */
+}
+
+/* faint watermark effect */
+.certificate-wrap:before {
+  content: "";
+  position:absolute;
+  left:50%;
+  top:18%;
+  transform:translateX(-50%);
+  width:420px;
+  height:200px;
+  background: url('logo.png') no-repeat center center;
+  background-size: contain;
+  opacity: 0.06;
+  pointer-events: none;
+  filter: grayscale(80%);
+}
+
+/* ribbon header */
+.ribbon {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom: 12px;
+}
+.ribbon-center {
+  background: linear-gradient(90deg,#111827,#0b1220);
+  color: #fff;
+  padding:10px 18px;
+  border-radius: 8px;
+  font-weight:800;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  letter-spacing:0.6px;
+}
+
+/* certificate inner content */
+.certificate-inner { padding: 6px 12px 22px; text-align:center; }
+.cert-college { margin:8px 0 0; font-weight:700; font-size:1.05rem; }
+.cert-name { font-size:1.4rem; margin:8px 0; font-weight:800; color:#0b1220; }
+.score-box { margin:14px auto; width:220px; padding:10px; border-radius:10px; background:linear-gradient(180deg,#fff,#f3f7fa); box-shadow:0 8px 18px rgba(15,23,36,0.06); }
+.score-number { font-size:28px; font-weight:900; color:#0b1220; }
+.cert-result { font-size:16px; margin-top:6px; font-weight:700; }
+
+/* signature area */
+.signature-area { display:flex; justify-content:flex-end; margin-top:14px; }
+.signature-block { width:220px; text-align:center; }
+.signature-img { width:160px; display:block; margin:0 auto; }
+.signature-text { margin-top:6px; font-weight:700; }
+.signature-title { font-size:0.9rem; color:#6b7280; }
+
+/* answer table styling */
+.answer-table { width:100%; border-collapse: collapse; margin-top:12px; }
+.answer-table th, .answer-table td { padding:10px 8px; border:1px solid #e5e7eb; text-align:left; font-size:0.95rem; }
+
+/* actions */
+.result-actions { display:flex; justify-content:center; gap:12px; margin-top:12px; }
+
+/* responsive adjustments */
+@media (max-width:720px){
+  .option-btn { width: 94%; font-size: 0.97rem; }
+  .card, .quiz-box { padding:16px; border-radius:10px; }
+  .quiz-screen { padding:24px; }
+  .certificate-wrap { border-width:6px; }
+}
+
+/* ---------- PRINT: only certificate (result-card) prints ---------- */
+@media print {
+  body * { visibility: hidden; }
+  #result-card, #result-card * { visibility: visible; }
+  #result-card { position: absolute; left: 0; top: 0; width:100%; box-shadow:none; margin:0; padding:0; }
+  .btn, #view-answers-btn, #print-btn { display:none; }
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz Competition - PT Chiranji Lal Sharma College</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Student Details Card -->
+  <main id="main">
+    <section class="card center" id="student-card">
+      <img src="logo.png" alt="College Logo" class="logo">
+      <h1 class="college-name">PT Chiranji Lal Sharma Govt. College</h1>
+      <h2 class="sub">Quiz Competition — M.Sc. Computer Science</h2>
+
+      <div class="form-row">
+        <input id="student-name" type="text" placeholder="Full name" />
+      </div>
+      <div class="form-row">
+        <input id="student-class" type="text" placeholder="Class (e.g. M.Sc. Computer Science)" />
+      </div>
+      <div class="form-row">
+        <input id="student-roll" type="text" placeholder="Roll No." />
+      </div>
+
+      <div class="form-row">
+        <button id="start-btn" class="btn primary">Start Quiz</button>
+      </div>
+      <p class="muted">(Quiz contains 5 questions — answer one by one)</p>
+    </section>
+  </main>
+
+  <!-- Quiz screen with full-screen background -->
+  <section id="quiz-screen" class="quiz-screen hidden" aria-hidden="true">
+    <div class="quiz-overlay">
+      <div class="quiz-box">
+        <div class="quiz-top">
+          <div class="quiz-title" id="quiz-title">Question</div>
+          <div class="quiz-counter" id="quiz-counter">1 / 5</div>
+        </div>
+
+        <h2 id="question-text" class="question-text"></h2>
+
+        <div id="options" class="options" role="list"></div>
+
+        <div class="quiz-actions">
+          <button id="next-btn" class="btn primary" disabled>Next</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result / Certificate -->
+  <section id="result-card" class="card hidden" aria-hidden="true">
+    <div class="certificate-wrap">
+      <!-- decorative ribbon -->
+      <div class="ribbon">
+        <div class="ribbon-left"></div>
+        <div class="ribbon-center">Certificate of Participation</div>
+        <div class="ribbon-right"></div>
+      </div>
+
+      <div class="certificate-inner">
+        <img src="logo.png" alt="College Logo" class="logo small">
+        <h2 class="cert-college">PT Chiranji Lal Sharma Govt. College</h2>
+        <p class="muted">This is to certify that</p>
+
+        <h1 id="cert-name" class="cert-name"></h1>
+
+        <p class="muted">of class <strong id="cert-class"></strong> | Roll No. <strong id="cert-roll"></strong></p>
+
+        <div class="score-box">
+          <p class="score-label">Score</p>
+          <div id="cert-score" class="score-number">0 / 5</div>
+          <div id="cert-result" class="cert-result">--</div>
+        </div>
+
+        <div class="signature-area">
+          <div class="signature-block">
+            <img src="signature.png" alt="Signature" class="signature-img" onerror="this.style.display='none'">
+            <p class="signature-text">&nbsp;Dr. Ritu Jaglan</p>
+            <p class="signature-title">Head of Department</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button id="view-answers-btn" class="btn">View Answer Key</button>
+      <button id="print-btn" class="btn primary">Print / Download</button>
+    </div>
+  </section>
+
+  <!-- Answer Key -->
+  <section id="answer-key-card" class="card hidden" aria-hidden="true">
+    <h2>Answer Key</h2>
+    <table class="answer-table">
+      <thead>
+        <tr><th>Q.No</th><th>Question</th><th>Correct Answer</th></tr>
+      </thead>
+      <tbody id="answer-key-body"></tbody>
+    </table>
+
+    <div style="text-align:center; margin-top:16px;">
+      <button id="back-to-cert" class="btn">Back to Certificate</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
